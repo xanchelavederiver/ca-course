@@ -6,6 +6,7 @@ __pycache__/
 
 # local legacy sources (not part of the repo)
 /tmp/
+/.tmp/
 
 # web app
 /webapp/frontend/node_modules/

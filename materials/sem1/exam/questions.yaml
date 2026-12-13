@@ -1,8 +1,10 @@
 # Зачёт question list (semester 1). Source of questions-body.tex:
 #   taskgen exam render [--sem 1]      (make exams: render + build both PDFs)
 #
-# Port of the December 2025 list (tmp/вопросы на экзамен/зачёт - Вопросы*.pdf), text and
-# references verbatim; only the typography is LaTeX ($\Zn{n}$, "--~ between names).
+# Questions 1-22 retain the wording of the December 2025 list
+# (tmp/вопросы на экзамен/зачёт - Вопросы*.pdf). Proof qualifiers were checked against
+# tmp/лекции in December 2026; references were revised to match the current lecture notes.
+# Question 23 is new.
 #
 # Schema (taskgen/core/exam.py):
 #   title, genitive (title of the references sheet: «Ссылки на источники для <genitive>»),
@@ -19,68 +21,81 @@
 #                        agree with the exam_questions of course.yaml)
 #     topics: [slug]     task-taxonomy topics the question is about (coverage of the exam
 #                        task sheet, `taskgen exam coverage`); default: the lectures' topics
-#     new: true          added after the original list; wording to be reviewed
+#     new: true          added after the original list
 title: Вопросы на зачёт
 genitive: вопросов на зачёт
 date: декабрь 2026
 sheet: sheets/sem1/zachet.yaml
 literature: [knuth-taocp2, welschenbach, crandall-pomerance, chernov-korepanov, msu-ent,
-             galbraith, hps, wiki-lfsr]
+             galbraith, hps, clrs, oppenheim-schafer, hac, ireland-rosen,
+             lidl-niederreiter, massey, hull-dobell, wiki-lfsr]
 
 topics:
   - title: Арифметика больших чисел и операции в $\Zn{n}$
     questions:
       - id: sem1:1
         text: Школьные алгоритмы сложения, умножения и деления с остатком больших целых чисел, оценки сложности.
-        refs: [{key: knuth-taocp2, loc: Раздел 4.3}, {key: welschenbach, loc: Глава 4}]
+        refs: [{key: knuth-taocp2, loc: Раздел 4.3.1}, {key: welschenbach, loc: Глава 4},
+               {key: hac, loc: Раздел 14.2}]
         topics: [arithmetic.representation, arithmetic.division, arithmetic.complexity]
       - id: sem1:2
         text: Бинарный алгоритм быстрого возведения в степень и его модификации.
-        refs: [{key: welschenbach, loc: Глава 6}]
+        refs: [{key: knuth-taocp2, loc: Раздел 4.6.3}, {key: welschenbach, loc: Глава 6},
+               {key: hac, loc: Раздел 14.6}, {key: galbraith, loc: Глава 11}]
         topics: [powmod]
       - id: sem1:3
-        text: Теорема Монтгомери и алгоритм умножения чисел по модулю (без тривиальных делений).
-        refs: [{key: crandall-pomerance, loc: Глава 9}]
-        topics: [arithmetic.montgomery]
+        text: Теорема Монтгомери (с доказательством) и алгоритм умножения чисел по модулю (без тривиальных делений).
+        refs: [{key: crandall-pomerance, loc: Разделы 9.2.1 и 9.2.3},
+               {key: hac, loc: Раздел 14.3}]
+        topics: [arithmetic.montgomery, arithmetic.modular]
       - id: sem1:4
         text: Возведение в степень по модулю методом Монтгомери (без тривиальных делений).
-        refs: [{key: crandall-pomerance, loc: Глава 9}]
+        refs: [{key: crandall-pomerance, loc: Раздел 9.2.1}, {key: welschenbach, loc: Глава 6},
+               {key: hac, loc: Раздел 14.6}]
         topics: [arithmetic.montgomery, powmod]
       - id: sem1:5
         text: Умножение методом Карацубы, оценка сложности.
-        refs: [{key: welschenbach, loc: Глава 4}, {key: crandall-pomerance, loc: Глава 9}]
+        refs: [{key: knuth-taocp2, loc: Раздел 4.3.3}, {key: welschenbach, loc: Глава 4},
+               {key: crandall-pomerance, loc: Раздел 9.5.1}, {key: clrs, loc: Глава 4}]
         topics: [arithmetic.multiplication, arithmetic.complexity]
       - id: sem1:6
         text: Умножение методом Тоома"--~Кука, оценка сложности.
-        refs: [{key: crandall-pomerance, loc: Глава 9}]
+        refs: [{key: knuth-taocp2, loc: Раздел 4.3.3},
+               {key: crandall-pomerance, loc: Раздел 9.5.1}, {key: clrs, loc: Глава 4}]
         topics: [arithmetic.multiplication, arithmetic.complexity]
       - id: sem1:7
         text: Понятие линейной свёртки, связь с умножением целых чисел. Понятие циклической свёртки, вычисление линейной свёртки с помощью циклической.
-        refs: [{key: crandall-pomerance, loc: Глава 9}]
+        refs: [{key: crandall-pomerance, loc: Разделы 9.5.3--9.5.4},
+               {key: oppenheim-schafer, loc: Главы 2 и 8}]
         topics: [arithmetic.convolution]
       - id: sem1:8
         text: Теорема о свёртке (с доказательством).
-        refs: [{key: crandall-pomerance, loc: Глава 9}]
+        refs: [{key: crandall-pomerance, loc: Раздел 9.5.3},
+               {key: chernov-korepanov, loc: Глава 1}, {key: clrs, loc: Глава 30}]
         topics: [arithmetic.convolution]
       - id: sem1:9
         text: Умножение с помощью БПФ, оценка сложности.
-        refs: [{key: crandall-pomerance, loc: Глава 9}]
+        refs: [{key: crandall-pomerance, loc: Разделы 9.5.2--9.5.6}, {key: clrs, loc: Глава 30},
+               {key: oppenheim-schafer, loc: Главы 8--9}]
         topics: [arithmetic.convolution, arithmetic.multiplication]
       - id: sem1:10
-        text: Теоретико-числовые преобразования. Арифметика в кольцах Мерсенна, ТЧП Мерсена.
-        refs: [{key: crandall-pomerance, loc: Глава 9}, {key: chernov-korepanov, loc: Глава 1}]
+        text: Теоретико-числовые преобразования. Арифметика в кольцах Мерсенна, ТЧП Мерсенна.
+        refs: [{key: crandall-pomerance, loc: Разделы 9.2.3 и 9.5},
+               {key: chernov-korepanov, loc: Глава 1}]
         topics: [arithmetic.modular, arithmetic.ntt]
       - id: sem1:11
         text: Теоретико-числовые преобразования. Арифметика в кольцах Ферма, ТЧП Ферма.
-        refs: [{key: crandall-pomerance, loc: Глава 9}, {key: chernov-korepanov, loc: Глава 1}]
+        refs: [{key: crandall-pomerance, loc: Разделы 9.2.3 и 9.5},
+               {key: chernov-korepanov, loc: Глава 1}]
         topics: [arithmetic.modular, arithmetic.ntt]
       - id: sem1:12
         text: Алгоритм Евклида, расширенный алгоритм Евклида (с выводом).
-        refs: [{key: msu-ent}]
+        refs: [{key: knuth-taocp2, loc: Разделы 4.5.2--4.5.3}, {key: hps, loc: Раздел 1.2},
+               {key: msu-ent}]
         topics: [number_theory.euclid]
       - id: sem1:13
         text: Понятие мультипликативно обратного, вычисление обратного элемента кольца вычетов по модулю целого числа.
-        refs: [{key: msu-ent}]
+        refs: [{key: hps, loc: Разделы 1.2--1.4}, {key: msu-ent}, {key: hac, loc: Раздел 14.4}]
         topics: [number_theory.euclid]
       - id: sem1:14
         text:
@@ -90,30 +105,44 @@ topics:
         topics: [number_theory.order]
       - id: sem1:16
         text: Поиск первообразного корня по модулю целого числа.
-        refs: [{key: galbraith, loc: Раздел 2.15}]
+        refs: [{key: galbraith, loc: Раздел 2.15}, {key: hps, loc: Разделы 1.4 и 2.2--2.3},
+               {key: ireland-rosen, loc: Глава 4}, {key: knuth-taocp2, loc: Раздел 3.2.1.2}]
         topics: [number_theory.primitive_root]
 
   - title: Простые числа
     questions:
       - id: sem1:17
-        text: Понятие простого числа, теорема о количестве простых чисел (с доказательством). Теорема Вильсона (с доказательством) и тест простоты на её основе.
-        refs: [{key: hps, loc: Глава 1 и Раздел 3.4}, {key: msu-ent}]
+        text: Понятие простого числа, теорема о количестве простых чисел (без доказательства). Теорема Вильсона (с доказательством) и тест простоты на её основе.
+        refs: [{key: hps, loc: Глава 1 и Раздел 3.4}, {key: crandall-pomerance, loc: Глава 1},
+               {key: msu-ent}, {key: hac, loc: Раздел 4.4}]
         topics: [number_theory.primality]
       - id: sem1:18
         text:
           - Понятие псевдопростого числа и вероятно простого числа. Малая теорема Ферма (с доказательством) и тест на её основе. Числа Кармайкла.
           - Свидетели (не)простоты, вероятностный тест простоты Миллера"--~Рабина.
-        refs: [{key: crandall-pomerance, loc: Глава 3}, {key: hps, loc: Раздел 3.4}]
+        refs: [{key: crandall-pomerance, loc: Разделы 3.4--3.5}, {key: hps, loc: Раздел 3.4},
+               {key: hac, loc: Раздел 4.2}]
         topics: [number_theory.primality]
       - id: sem1:20
         text: Вероятностный тест простоты Соловея"--~Штрассена.
-        refs: [{text: не скажу ☺}]
+        refs: [{key: crandall-pomerance, loc: Раздел 3.5}, {key: hps, loc: Раздел 3.9},
+               {key: ireland-rosen, loc: Глава 5}, {key: hac, loc: Раздел 4.2}]
         topics: [number_theory.primality]
+
+  - title: Генераторы псевдослучайных чисел
+    questions:
       - id: sem1:21
         text: Понятие линейной конгруэнтной последовательности, понятие периода. Максимальный период и теорема о параметрах, определяющих линейную конгруэнтную последовательность максимального периода (с доказательством).
-        refs: [{key: knuth-taocp2, loc: Раздел 3.2.1}]
+        refs: [{key: knuth-taocp2, loc: Раздел 3.2.1}, {key: hull-dobell}]
         topics: [crypto.prng]
       - id: sem1:22
         text: Сдвиговый регистр с линейной обратной связью (РСЛОС, LFSR). Принцип работы и рекуррентное уравнение LFSR. Представление схемы обратной связи с помощью полинома. Общий член рекуррентной последовательности LFSR (матричное представление).
-        refs: [{key: wiki-lfsr}]
+        refs: [{key: hac, loc: Раздел 6.2}, {key: lidl-niederreiter, loc: Главы 3 и 8},
+               {key: wiki-lfsr}]
         topics: [crypto.lfsr]
+      - id: sem1:23
+        new: true
+        text: Синтез параметров линейного конгруэнтного генератора по последовательности длиной $2L$ битов. Алгоритм Берлекэмпа"--~Месси (без доказательства), оценка сложности.
+        refs: [{key: hac, loc: Глава 5 и разделы 6.2--6.3}, {key: massey}]
+        lectures: [9]
+        topics: [crypto.prng, crypto.lfsr]

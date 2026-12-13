@@ -19,7 +19,7 @@ semesters:
   - n: 1
     title: Арифметика больших чисел и элементы теории чисел
     exam: зачёт
-    exam_questions: 22
+    exam_questions: 23
     lectures:
       - n: 1
         slug: introduction
@@ -65,7 +65,7 @@ semesters:
         slug: prng
         title: Генераторы псевдослучайных чисел
         topics: [crypto.prng, crypto.lfsr]
-        exam_questions: [sem1:21, sem1:22]
+        exam_questions: [sem1:21, sem1:22, sem1:23]
     seminars:
       - n: 1
         slug: karatsuba-toom-cook

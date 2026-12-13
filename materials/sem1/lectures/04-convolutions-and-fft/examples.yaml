@@ -12,3 +12,7 @@
   task: arithmetic.fft_mul
   seed: 1
   title: умножение с помощью БПФ в $\FF_p$
+- name: fft-rounding
+  task: arithmetic.fft_exact_rounding
+  seed: 1
+  title: длина БПФ, точность округления и переносы

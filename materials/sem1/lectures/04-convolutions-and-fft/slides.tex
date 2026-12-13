@@ -18,6 +18,54 @@
   \aside{почему нельзя просто взять Тоома"--~Кука с большим $D$?}
 \end{canvasframe}
 
+\begin{canvasframe}{ЛИС: линейность и инвариантность к сдвигу}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      $(S_m x)[n]=x[n-m]$ "--- сдвиг сигнала.
+      \begin{itemize}
+        \item \textbf{Линейность:}
+          $T(ax+by)=aT(x)+bT(y)$
+        \item \textbf{Инвариантность к сдвигу:}
+          $T(S_m x)=S_m T(x)$
+        \item Вместе "--- \textbf{ЛИС-система}
+      \end{itemize}
+      \aside{зачем нужны оба свойства?}
+    \column{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.95cm, y=1cm, >={Stealth[length=2mm]}, font=\small]
+        \node (x) at (0, 2) {$x$};
+        \node (Tx) at (4.2, 2) {$T(x)$};
+        \node (Sx) at (0, 0) {$S_m x$};
+        \node (TSx) at (4.2, 0) {$T(S_mx)=S_mT(x)$};
+        \draw[->] (x) -- node[above] {$T$} (Tx);
+        \draw[->] (x) -- node[left] {$S_m$} (Sx);
+        \draw[->] (Tx) -- node[right] {$S_m$} (TSx);
+        \draw[->] (Sx) -- node[above] {$T$} (TSx);
+      \end{tikzpicture}
+  \end{columns}
+\end{canvasframe}
+
+\begin{canvasframe}{От единичного импульса к свёртке}
+  $\delta[0]=1$, $\delta[n]=0$ при $n\ne0$; \qquad $h=T(\delta)$ "--- импульсная характеристика.
+  \[
+    x=\sum_m x[m]S_m\delta,\qquad
+    T(S_m\delta)=S_m h
+  \]
+  \[
+    \boxed{\;y[n]=\sum_m x[m]h[n-m]=(x*h)[n]\;}
+  \]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, >={Stealth[length=2mm]}, font=\small]
+    \node[draw, rounded corners] (d) at (0, 0) {$\delta$};
+    \node[draw, rounded corners] (h) at (2.6, 0) {$h=T\delta$};
+    \node[draw, rounded corners] (sd) at (5.6, 0) {$S_m\delta$};
+    \node[draw, rounded corners] (sh) at (8.6, 0) {$S_m h$};
+    \draw[->] (d) -- node[above] {$T$} (h);
+    \draw[->] (sd) -- node[above] {$T$} (sh);
+  \end{tikzpicture}
+  \proofarea[0.10\textheight]
+\end{canvasframe}
+
 \begin{canvasframe}{Линейная свёртка}
   \begin{definition}
     $x = (x_0, \dots, x_{M-1})$, $y = (y_0, \dots, y_{N-1})$:\quad
@@ -121,6 +169,35 @@
      \mathrm{DFT}_\omega(y)\bigr). \]
 \end{theoremframe}
 
+\begin{canvasframe}{Почему это не линейная свёртка}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+      Индексы складываются \textbf{по модулю $n$}:
+      \[
+        \mathrm{DFT}_\omega(x\circledast y)=\mathrm{DFT}_\omega(x)\cdot\mathrm{DFT}_\omega(y).
+      \]
+      Над $\CC$ при $n=2$, $\omega=-1$, $x=y=(1,1)$:
+      \[
+        X=Y=(2,0)\ \longrightarrow\ XY=(4,0)\ \longrightarrow\ (2,2).
+      \]
+      \[
+        \boxed{x\circledast y=(2,2)\ne(1,2,1)=x*y.}
+      \]
+      \aside{длина $x*y$?}
+    \column{0.36\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1cm, y=1cm, >={Stealth[length=2mm]}, font=\small]
+        \foreach \a/\lab in {90/0, 0/1, -90/2, 180/3} {
+          \node[circle, draw, minimum size=7mm] (\lab) at (\a:1.35) {$\lab$};
+        }
+        \draw[->] (0) to[bend left=25] (1);
+        \draw[->] (1) to[bend left=25] (2);
+        \draw[->] (2) to[bend left=25] (3);
+        \draw[->] (3) to[bend left=25] node[above] {$\bmod\ n$} (0);
+      \end{tikzpicture}
+  \end{columns}
+\end{canvasframe}
+
 \begin{canvasframe}{Пример над $\CC$: $n = 4$, $\omega = i$}
   \[
     W = \begin{pmatrix} 1 & 1 & 1 & 1\\ 1 & i & -1 & -i\\ 1 & -1 & 1 & -1\\ 1 & -i & -1 & i \end{pmatrix},
@@ -216,6 +293,32 @@
   \penspace[0.2\textheight]
 \end{canvasframe}
 
+\begin{canvasframe}{Умножение через БПФ: весь путь}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[x=1cm, y=0.9cm, >={Stealth[length=2mm]}, font=\small]
+    \node[draw, rounded corners, align=center] (digits) at (0, 0) {$a,b$\\цифры по $B$};
+    \node[draw, rounded corners, align=center] (pad) at (3, 0) {дополнение\\до $L\ge M+N-1$};
+    \node[draw, rounded corners, align=center] (fft) at (6.2, 0) {два БПФ\\$X,Y$};
+    \node[draw, rounded corners, align=center] (mul) at (9.1, 0) {поточечно\\$Z_k=X_kY_k$};
+    \node[draw, rounded corners] (ifft) at (12.1, 0) {обратное БПФ};
+    \node[draw, rounded corners, align=center] (round) at (12.1, -2) {точное восстановление\\или округление};
+    \node[draw, rounded corners, align=center] (carry) at (7.8, -2) {переносы по $B$\\и сборка $ab$};
+    \draw[->] (digits) -- (pad);
+    \draw[->] (pad) -- (fft);
+    \draw[->] (fft) -- (mul);
+    \draw[->] (mul) -- (ifft);
+    \draw[->] (ifft) -- (round);
+    \draw[->] (round) -- (carry);
+  \end{tikzpicture}}
+  \small
+  \begin{itemize}
+    \item Три БПФ: $\Theta(L\log L)$ операций в кольце; поточечное произведение и переносы: $\Theta(L)$
+    \item Над $\CC$ нужна погрешность $<1/2$; в $\GF{p}$ "--- граница коэффициентов и $L\mid p-1$
+  \end{itemize}
+  \aside{где исключается заворачивание?}
+\end{canvasframe}
+
 \begin{canvasframe}{Умножение целых чисел с помощью БПФ}
   \begin{algorithmic}[1]
     \Require $a = \sum_{i<M} x_i B^i$, $b = \sum_{j<N} y_j B^j$; $L = 2^r \ge M + N - 1$;
@@ -254,18 +357,18 @@
   \penspace[0.15\textheight]
 \end{canvasframe}
 
-\begin{theoremframe}{Сложность умножения с помощью БПФ}
+\begin{theoremframe}{Сложность умножения: операции в кольце}
   Пусть $a, b < B^N$, $L = 2^r \ge 2N - 1$, $p$ "--- простое, $L \mid p - 1$, $p > N(B-1)^2$.
   Тогда $ab$ вычисляется за $\frac32 L \log_2 L + \bigO(L)$ умножений и $3L\log_2 L$ сложений
   в $\GF{p}$ и $\bigO(N)$ операций на переносы, т.\,е. за $\bigO(N \log N)$.
 \end{theoremframe}
 
-\begin{canvasframe}{Ещё быстрее}
+\begin{canvasframe}{Битовая сложность и более быстрые алгоритмы}
   \begin{itemize}
     \item Битовая сложность: операции в $\GF{p}$ с $p \sim N B^2$ "--- это $\Theta(\log N)$-битные
       числа: $\bigO(N \log N \cdot \mathsf M(\log N))$
-    \item Шёнхаге"--~Штрассен (1971): БПФ в $\Zn{(2^K + 1)}$, где $\omega = 2$ и умножения на
-      $\omega^k$ "--- сдвиги: $\bigO(n \log n \log\log n)$ бит. операций
+    \item Шёнхаге"--~Штрассен (1971): БПФ в $\Zn{(2^K + 1)}$, $K$ "--- степень двойки;
+      $\omega=2$, умножения на $\omega^k$ "--- сдвиги: $\bigO(n \log n \log\log n)$ бит. операций
     \item Фюрер (2007): $n \log n \cdot 2^{\bigO(\log^* n)}$
     \item Харви, ван~дер~Хувен (2019): $\bigO(n \log n)$
     \item GMP: школьный $\to$ Карацуба $\to$ Тоом"--~Кук $\to$ БПФ по порогам длины

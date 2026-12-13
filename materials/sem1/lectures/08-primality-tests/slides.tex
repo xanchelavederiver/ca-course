@@ -19,6 +19,28 @@
   \aside{сколько кандидатов придётся проверить?}
 \end{canvasframe}
 
+\begin{canvasframe}{Пробное деление и решето}
+  \small
+  \begin{columns}[T]
+    \column{0.43\textwidth}
+      \textbf{Одно число $n$:}
+      \begin{itemize}
+        \item Составное $n$ имеет простой делитель $p\le\sqrt n$
+        \item Перебрать $d=2,\dots,\floor{\sqrt n}$; если $d\mid n$, то составное
+        \item Детерминировано, $\Theta(\sqrt n)$ делений в худшем случае
+      \end{itemize}
+      \aside{почему $\sqrt n$?}
+    \column{0.53\textwidth}
+      \textbf{Решето Эратосфена:}
+      \begin{itemize}
+        \item Для каждого невычеркнутого $p\le\sqrt N$ вычеркнуть $p^2,p^2+p,\dots$
+        \item Невычеркнутые числа "--- все простые
+        \item Время $\bigO(N\log\log N)$, память $\bigO(N)$
+      \end{itemize}
+      Пример $N=30$: $2,3,5,7,11,13,17,19,23,29$.
+  \end{columns}
+\end{canvasframe}
+
 \begin{theoremframe}{Простых чисел бесконечно много}
   (Евклид) Простых чисел бесконечно много. Более того, $p_n \le 2^{2^{n-1}}$ и
   $\pi(x) > \log_2 \log_2 x$ при $x \ge 2$.

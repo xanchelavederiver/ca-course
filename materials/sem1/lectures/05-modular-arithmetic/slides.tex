@@ -145,6 +145,39 @@
   \aside{$100 \cdot 117 \bmod 127$}
 \end{canvasframe}
 
+\begin{canvasframe}{Мерсенн: битовые операции}
+  \begin{columns}[T]
+    \column{0.64\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1cm, y=1cm, >={Stealth[length=2mm]}, font=\footnotesize]
+        \node at (-0.8, 2) {$x$};
+        \foreach \i/\lab in {0/x_{q-1}, 1/x_{q-2}, 2/\cdots, 3/x_0} {
+          \node[draw, minimum width=1.25cm, minimum height=0.65cm] at (1.35*\i, 2) {$\lab$};
+        }
+        \node at (-0.8, 0.5) {$2x$};
+        \foreach \i/\lab in {0/x_{q-2}, 1/\cdots, 2/x_0, 3/x_{q-1}} {
+          \node[draw, minimum width=1.25cm, minimum height=0.65cm] at (1.35*\i, 0.5) {$\lab$};
+        }
+        \draw[->] (4.75, 1.75) -- (4.75, 0.8);
+      \end{tikzpicture}
+      \[
+        -x\equiv(\overline{x_{q-1}}\,\overline{x_{q-2}}\,\dots\,\overline{x_0})_2\pmod{2^q-1}.
+      \]
+    \column{0.32\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1cm, y=1cm, >={Stealth[length=2mm]}, font=\footnotesize]
+        \node[draw, rounded corners] (hi) at (0, 1.5) {перенос из старшего};
+        \node[draw, rounded corners] (lo) at (0, -0.3) {в младший разряд};
+        \draw[->] (hi) to[bend left=45] node[right] {$+1$} (lo);
+      \end{tikzpicture}
+      \medskip
+
+      Два машинных кода нуля:
+      $00\dots0\equiv11\dots1\equiv0$.
+  \end{columns}
+  \aside{почему дополнение даёт $-x$?}
+\end{canvasframe}
+
 \begin{canvasframe}{Числа Ферма $2^n + 1$}
   \small
   \begin{proposition}
@@ -172,6 +205,48 @@
     \item $P = x'y' + x' + y' = H \cdot 2^n + L$ $\Rightarrow$ $(xy)' \equiv L - H$
   \end{itemize}
   \aside{коды $1$, $-1$, $0$ при $n = 8$?}
+\end{canvasframe}
+
+\begin{canvasframe}{Ферма: код и битовые операции}
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, >={Stealth[length=2mm]}, font=\footnotesize]
+    \node at (-1.1, 1) {$x\ne0$};
+    \node[draw, minimum width=0.8cm, minimum height=0.7cm] at (0, 1) {$0$};
+    \node at (0, 1.65) {флаг нуля};
+    \foreach \i/\lab in {0/x'_{n-1}, 1/x'_{n-2}, 2/\cdots, 3/x'_0} {
+      \node[draw, minimum width=1.25cm, minimum height=0.7cm] at (1.6+1.35*\i, 1) {$\lab$};
+    }
+    \draw[->] (0.45, 0.75) to[bend right=30] node[below] {$n$ битов: $x'=x-1$} (5.65, 0.75);
+  \end{tikzpicture}
+  \[
+    x=0:\quad 1\,|\,00\dots0;\qquad
+    (-x)'=\overline{x'};\qquad
+    H\cdot2^n+L\longmapsto L-H\pmod{2^n+1}.
+  \]
+  \footnotesize
+  \begin{itemize}
+    \item Умножение на $2$: $(2x)'=(2x'\bmod2^n)+(1-c)$, где $c$ "--- выдвинутый старший бит;
+      это сдвиг с инвертированным циклическим переносом.
+    \item Хранение: $n$ информационных битов $x'$ и отдельный флаг нуля, всего $n+1$ бит.
+  \end{itemize}
+\end{canvasframe}
+
+\begin{canvasframe}{Какие свойства корня нужны}
+  \footnotesize
+  \begin{tabular}{@{}p{0.16\textwidth}p{0.32\textwidth}p{0.40\textwidth}@{}}
+    Алгебра & Условие & Проверка или конструкция \\ \hline
+    $\CC$ & первообразный корень & $\omega=e^{\pm2\pi i/n}$ \\
+    поле & $\ord\omega=n$ & нужно $n\cdot1\ne0$ \\
+    $\GF{p}$ & $\ord\omega=n$ & существует $\iff n\mid p-1$; $\omega=g^{(p-1)/n}$ \\
+    общее кольцо & порядка $n$ мало & нужна ортогональность; в $\Zn{15}$: $4^2=1$, но $1+4\ne0$ \\
+    $n=2^s$ & $\omega^{n/2}=-1$ & равносильно главности, если $2$ обратимо
+  \end{tabular}
+  \medskip
+  \begin{itemize}
+    \item Обращение ДПФ использует $\omega^n=1$, ортогональность и обратимость $n$
+    \item Для $\Zn{m}$ критерий содержит порядки по модулю каждого простого $p\mid m$
+  \end{itemize}
+  \aside{почему не нужна экспонента?}
 \end{canvasframe}
 
 \begin{canvasframe}{Главные корни из единицы в $\Zn{m}$}
@@ -240,7 +315,8 @@
   \begin{itemize}
     \item $\omega^{jk} = 2^{jk \bmod q}$: умножение "--- циклический сдвиг
     \item прямое и обратное ТЧП \textbf{без умножений}
-    \item длина $q$ или $2q$ "--- не степень двойки: нет БПФ по основанию $2$
+    \item длина $q$ или $2q$ "--- не степень двойки: нет БПФ по основанию $2$;
+      прямой расчёт по определению требует $\Theta(n^2)$ сложений
     \item длина привязана к слову: $M_{31} = 2^{31} - 1$, $n \le 62$
   \end{itemize}
   \aside{$2047 = 23 \cdot 89$: есть ли ТЧП длины $11$?}
@@ -259,7 +335,8 @@
   \small
   \begin{itemize}
     \item $n = 2^s$: БПФ, «бабочки» $x \pm \omega^k y$ "--- сдвиг и сложение
-    \item $n^{-1}$ "--- тоже сдвиг; вычеты "--- код с уменьшением на единицу
+    \item $n^{-1}$ "--- тоже сдвиг; вычеты: $b$ информационных битов и флаг нуля
+      в коде с уменьшением на единицу
     \item $F_3 = 257$: $\ord 2 = 16$, \ $\ord 60 = 32$ \ ($60^2 \equiv 2$)
     \item $F_5$: $n \le 128$, цифры $13$ бит $\Rightarrow$ числа до $832$ бит
   \end{itemize}

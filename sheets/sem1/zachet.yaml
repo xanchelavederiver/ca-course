@@ -57,6 +57,6 @@ slots:
     tasks: [number_theory.wilson, number_theory.fermat_test, number_theory.carmichael_check,
             number_theory.fermat_vs_miller_rabin, number_theory.miller_rabin,
             number_theory.solovay_strassen]
-  - title: Генераторы псевдослучайных чисел и РСЛОС        # 21, 22
+  - title: Генераторы псевдослучайных чисел и РСЛОС        # 21-23
     tasks: [crypto.lcg, crypto.lcg_period, crypto.lfsr, crypto.lfsr_recover,
             crypto.berlekamp_massey]
